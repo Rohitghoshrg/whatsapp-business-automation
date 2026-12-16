@@ -15,7 +15,7 @@
 
 Professional client messaging and follow-up system for business client outreach (v2.1). Sends 3-stage
 message templates from a **normal WhatsApp account** (linked device / WhatsApp Web).
-Dashboard: **http://localhost:3000**
+Runs privately on your own computer with a clean, professional dashboard.
 
 ## Screenshots
 
@@ -29,13 +29,13 @@ Dashboard: **http://localhost:3000**
 2. Double-click **START.bat**.
    - It sets `PUPPETEER_EXECUTABLE_PATH` to your system Chrome automatically.
    - First run installs packages (`npm install`) — wait until it finishes.
-   - It opens the dashboard at http://localhost:3000.
+   - It opens your private dashboard automatically.
 3. First time only: scan the QR code in the terminal with your phone
    (WhatsApp > Settings > Linked devices > Link a device).
 4. Keep the terminal window open while sending. Close it to stop the system.
 
 Manual alternative: open a terminal in this folder, run `npm install` once,
-then `npm start`, then open http://localhost:3000.
+then `npm start`, then open the dashboard link shown in the terminal.
 
 ## Core system (always available)
 
@@ -92,8 +92,8 @@ Example rows (see `sample-contacts.csv`):
 
 ```csv
 name,phone,stage,business,area,offer,price,message
-Rahim,01712345678,1,Rahim Traders,Mirpur,20% off,15000,
-Karim,01812345678,1,Karim Store,Uttara,Free demo,12000,"Hello {name}, {offer} for {business} this week, only {price} taka!"
+Rahim,01XXXXXXXXX,1,Rahim Traders,Mirpur,20% off,15000,
+Karim,01XXXXXXXXX,1,Karim Store,Uttara,Free demo,12000,"Hello {name}, {offer} for {business} this week, only {price} taka!"
 ```
 
 Rahim gets the Stage 1 template; Karim gets his custom message with his name,
