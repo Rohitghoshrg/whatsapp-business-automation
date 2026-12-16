@@ -1,9 +1,7 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0033,50:3B1D8F,100:00C9FF&height=230&section=header&text=WhatsApp%20Business%20Automation%20%F0%9F%9A%80&fontSize=46&fontColor=ffffff&animation=twinkling&desc=3-stage%20client%20messaging%20%C2%B7%208%20smart%20features%20%C2%B7%20safety%20first&descSize=17&descAlignY=72" alt="WhatsApp Business Automation 🚀"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0B0033,50:3B1D8F,100:00C9FF&height=170&section=header&text=WhatsApp%20Business%20Automation%20%F0%9F%9A%80&fontSize=46&fontColor=ffffff&animation=twinkling&desc=3-stage%20client%20messaging%20%C2%B7%208%20smart%20features%20%C2%B7%20safety%20first&descSize=17&descAlignY=72" alt="WhatsApp Business Automation 🚀"/>
 </p>
 
-<p align="center">✨ ⭐ 🌌 ⭐ ✨ &nbsp;·&nbsp; <i>Thousands of stars, one universe of code</i> &nbsp;·&nbsp; ✨ ⭐ 🌌 ⭐ ✨</p>
-<p align="center">☀️ 🌍 🔴 Mars · 🪐 Saturn · 🌙 Moon · ☄️ Shooting Stars · 🔭 Telescope · 👨‍🚀 Astronaut · 🚀 Rocket · 🌌 Nebula ✨</p>
 
 
 <p align="center">
@@ -153,7 +151,6 @@ not a published quota. Practical guidance:
 - `uploads/` — attachment file storage
 - `sample-contacts.csv` — example contact sheet format
 
-<p align="center">✨ ⭐ 🌌 ⭐ ✨ ⭐ 🌌 ⭐ ✨ ⭐ 🌌 ⭐ ✨</p>
 
 <p align="center">
   <b>🌠 Built under a sky full of stars by <a href="https://github.com/Rohitghoshrg">Rohit Ghosh</a></b><br/>
