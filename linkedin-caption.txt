@@ -1,0 +1,18 @@
+I built my first WhatsApp Automation System! 🚀
+
+As a Web Developer and Digital Marketer, I wanted a smarter way to manage client messaging and follow-ups for my business work — so I built it myself.
+
+What it does:
+✅ 3-stage message templates (new client → follow-up → final offer)
+✅ Daily spreadsheet customization — name, number, stage, plus ANY extra columns (offer, price, city...) that auto-fill into each client's message
+✅ Per-customer custom messages with live preview before sending
+✅ 8 smart features with individual on/off switches — Google Sheet sync, auto follow-up, reply check, daily schedule, image/PDF attachment, personalized messages, report & export, and number check
+✅ Safety first: human-like delays, daily cap, and a red warning at 100 messages/day to protect the number
+
+This is a real, working system that I now use for my own business outreach. The screenshots below are from the actual dashboard.
+
+GitHub: https://github.com/Rohitghoshrg/whatsapp-business-automation
+
+Always learning, always building. 💻
+
+#WebDevelopment #DigitalMarketing #Automation #WhatsAppAutomation #JavaScript #NodeJS #BuildInPublic #Bangladesh

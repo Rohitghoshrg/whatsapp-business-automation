@@ -1,0 +1,38 @@
+{
+  "minDelaySec": 25,
+  "maxDelaySec": 60,
+  "dailyCap": 100,
+  "features": {
+    "googleSheet": {
+      "enabled": false,
+      "url": "",
+      "intervalMin": 60
+    },
+    "autoFollowUp": {
+      "enabled": false,
+      "afterDays": 2
+    },
+    "replyCheck": {
+      "enabled": false
+    },
+    "schedule": {
+      "enabled": false,
+      "time": "10:00"
+    },
+    "attachment": {
+      "enabled": false,
+      "fileName": ""
+    },
+    "personalized": {
+      "enabled": false
+    },
+    "report": {
+      "enabled": false
+    },
+    "numberCheck": {
+      "enabled": false
+    }
+  },
+  "lastSheetSyncAt": "",
+  "lastScheduleRunDate": ""
+}

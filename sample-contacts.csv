@@ -1,0 +1,11 @@
+name,phone,stage,business,area,offer,price,message
+Example Client One,01700000001,1,Example Traders,Mirpur,20% off,15000,
+Example Client Two,01700000002,1,Example Store,Uttara,Free homepage demo,12000,"Hello {name}, special offer for {business}: {offer} this week, full website only {price} taka. Reply YES for details."
+Example Client Three,01700000003,1,Example Enterprise,Dhanmondi,20% off,15000,
+Example Client Four,01700000004,1,Example Shop,Mohammadpur,Free SEO audit,10000,"Hello {name}, we made a free demo homepage for {business}. Shall I share the link?"
+Example Client Five,01700000005,2,Example Mart,Banani,20% off,15000,
+Example Client Six,01700000006,2,Example Bazar,Gulshan,15% off,13000,
+Example Client Seven,01700000007,2,Example House,Badda,15% off,13000,
+Example Client Eight,01700000008,3,Example Gallery,Rampura,Last chance 25% off,11000,
+Example Client Nine,01700000009,3,Example Point,Khilgaon,Last chance 25% off,11000,
+Example Client Ten,01700000010,3,Example Corner,Jatrabari,Last chance 25% off,11000,

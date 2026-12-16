@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Business Automation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #eef2f1; color: #1f2937; }
+  header { background: linear-gradient(120deg, #064e45, #0b7a6b 55%, #128c7e); color: #fff; padding: 22px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; box-shadow: 0 3px 14px rgba(6,78,69,.35); }
+  .brand { display: flex; align-items: center; gap: 15px; }
+  .brand-mark { width: 48px; height: 48px; border-radius: 13px; background: #25d366; color: #064e45; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+  .stats-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 12px; margin: 6px 0 4px; }
+  .stat-card { background: linear-gradient(180deg,#f8fbfa,#eef6f3); border: 1px solid #dcebe5; border-radius: 12px; padding: 13px 15px; }
+  .stat-card b { display: block; font-size: 23px; color: #075e54; line-height: 1.15; }
+  .stat-card span { font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; color: #6b7280; }
+  .stat-card.hot b { color: #dc2626; }
+  .howto { background: #f0fdf7; border: 1px solid #bbf7d0; border-radius: 12px; padding: 15px 18px; font-size: 13.5px; line-height: 1.75; color: #14532d; margin-bottom: 16px; }
+  .howto code { background: #dcfce7; padding: 1px 7px; border-radius: 6px; font-family: Consolas, monospace; font-size: 12.5px; }
+  .b-custom { background: #ede9fe; color: #5b21b6; }
+  #extraCols { display: none; margin-top: 14px; background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 10px; padding: 12px 15px; font-size: 13.5px; line-height: 1.7; }
+  .col-chip { display: inline-block; background: #dbeafe; color: #1e40af; font-family: Consolas, monospace; font-size: 12.5px; font-weight: 700; padding: 2px 9px; border-radius: 11px; margin: 2px 3px 2px 0; }
+  .msg-preview { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #4b5563; font-size: 13px; }
+  footer { text-align: center; color: #9ca3af; font-size: 12.5px; padding: 4px 0 26px; }
+  @media (max-width: 640px) { header { padding: 18px; } .card { padding: 17px; } .field input, .field select { width: 128px; } }
+  header h1 { font-size: 23px; letter-spacing: .2px; }
+  header p { font-size: 13px; opacity: .88; margin-top: 3px; }
+  .status-pill { background: rgba(255,255,255,.16); padding: 9px 17px; border-radius: 22px; font-size: 14px; font-weight: 600; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #fbbf24; margin-right: 7px; }
+  .dot.ready { background: #25d366; } .dot.bad { background: #ef4444; }
+  main { max-width: 1180px; margin: 24px auto; padding: 0 18px 44px; display: grid; gap: 20px; }
+  .card { background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 2px 8px rgba(7,94,84,.08); }
+  .card h2 { font-size: 17px; margin-bottom: 6px; color: #075e54; }
+  .card .hint { font-size: 13px; color: #6b7280; margin-bottom: 14px; line-height: 1.55; }
+  .templates { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .template label { font-weight: 700; font-size: 14px; display: block; margin-bottom: 6px; }
+  .stage-badge { display: inline-block; padding: 2px 10px; border-radius: 12px; color: #fff; font-size: 12px; margin-right: 6px; }
+  .s1 { background: #128c7e; } .s2 { background: #f59e0b; } .s3 { background: #dc2626; }
+  textarea, input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; font-family: inherit; background: #fff; }
+  textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
+  button { background: #25d366; color: #fff; border: none; padding: 11px 22px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  button:hover { background: #1eb856; }
+  button.secondary { background: #e5e7eb; color: #374151; } button.secondary:hover { background: #d1d5db; }
+  button.danger { background: #ef4444; }
+  button.small { padding: 8px 14px; font-size: 13px; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-top: 14px; }
+  .field { display: grid; gap: 5px; }
+  .field label { font-size: 13px; font-weight: 600; color: #4b5563; }
+  .field input, .field select { width: 150px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  th { text-align: left; padding: 10px; background: #f9fafb; border-bottom: 2px solid #e5e7eb; color: #4b5563; white-space: nowrap; }
+  td { padding: 9px 10px; border-bottom: 1px solid #f3f4f6; }
+  .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .b-pending { background: #fef3c7; color: #92400e; } .b-sent { background: #d1fae5; color: #065f46; }
+  .b-failed { background: #fee2e2; color: #991b1b; } .b-skipped-duplicate { background: #e5e7eb; color: #4b5563; }
+  .b-replied { background: #dbeafe; color: #1e40af; }
+  .progress-wrap { background: #e5e7eb; border-radius: 8px; height: 18px; overflow: hidden; margin: 14px 0 6px; }
+  .progress-bar { background: #25d366; height: 100%; width: 0%; transition: width .5s; }
+  .stats { display: flex; gap: 22px; flex-wrap: wrap; font-size: 14px; margin-top: 8px; }
+  .stats b { font-size: 18px; }
+  #log { background: #111827; color: #a7f3d0; font-family: Consolas, monospace; font-size: 13px; padding: 14px; border-radius: 8px; height: 190px; overflow-y: auto; white-space: pre-wrap; line-height: 1.6; }
+  .warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; line-height: 1.6; }
+  .danger-warn { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 12px 16px; border-radius: 8px; font-size: 13.5px; line-height: 1.6; display: none; margin-top: 12px; }
+  .empty { text-align: center; color: #9ca3af; padding: 26px; }
+  /* Feature toggle cards */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+  .feature { border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 16px; transition: border-color .2s, background .2s; }
+  .feature.on { border-color: #25d366; background: #f0fdf4; }
+  .feature-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .feature-head h3 { font-size: 15px; color: #111827; }
+  .feature p { font-size: 12.5px; color: #6b7280; line-height: 1.55; margin: 7px 0 10px; }
+  .feature .config { display: grid; gap: 8px; }
+  .feature .config label { font-size: 12px; font-weight: 600; color: #4b5563; display: grid; gap: 4px; }
+  .feature .config input { padding: 8px 10px; font-size: 13px; }
+  .switch { position: relative; width: 52px; height: 28px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #d1d5db; border-radius: 28px; cursor: pointer; transition: .2s; }
+  .slider:before { content: ''; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .switch input:checked + .slider { background: #25d366; }
+  .switch input:checked + .slider:before { transform: translateX(24px); }
+  .state-tag { font-size: 11px; font-weight: 800; letter-spacing: .6px; padding: 3px 9px; border-radius: 10px; background: #e5e7eb; color: #6b7280; }
+  .feature.on .state-tag { background: #25d366; color: #fff; }
+  .report-grid { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13.5px; }
+  .report-grid b { font-size: 17px; display: block; }
+  /* Daily volume warning banner (amber at 80, RED at 100 sent today) */
+  #dailyWarn { display: none; padding: 16px 20px; border-radius: 12px; font-size: 15.5px; font-weight: 700; line-height: 1.55; }
+  #dailyWarn.amber { display: block; background: #fffbeb; border: 2px solid #f59e0b; color: #92400e; }
+  #dailyWarn.red { display: block; background: #dc2626; border: 2px solid #991b1b; color: #fff; box-shadow: 0 4px 16px rgba(220,38,38,.45); animation: redPulse 1.6s ease-in-out infinite; }
+  @keyframes redPulse { 0%,100% { box-shadow: 0 4px 16px rgba(220,38,38,.45); } 50% { box-shadow: 0 4px 28px rgba(220,38,38,.85); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark">B</div>
+    <div>
+      <h1>WhatsApp Business Automation</h1>
+      <p>Professional client messaging &amp; follow-up system — every smart feature works only when you switch it ON</p>
+    </div>
+  </div>
+  <div class="status-pill"><span class="dot" id="waDot"></span><span id="waStatus">Connecting...</span></div>
+</header>
+
+<main>
+  <div id="dailyWarn" role="alert"></div>
+  <div class="warn">
+    <b>Safety:</b> Only message people who know you or agreed to be contacted. Keep the delay on and
+    respect the daily cap — WhatsApp can ban numbers that look like spam.
+    <b>Your daily target: 70–100/day. Amber heads-up at 80 sent, RED warning at 100.</b> The cap can be set up to 200,
+    but above 100/day the ban risk rises sharply.
+  </div>
+
+  <section class="card">
+    <h2>Smart Features — you control each one</h2>
+    <p class="hint">All 8 features are <b>OFF by default</b>. Nothing runs on its own: a feature works
+       only after you switch it ON here. Settings are saved automatically.</p>
+    <div class="features" id="featureGrid"></div>
+    <div class="row"><span id="featureMsg"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>1. Message Templates (3 Stages)</h2>
+    <p class="hint">Write one message per client stage — edit anytime and press Save. Placeholders: <b>{name}</b> always works;
+       <b>{business}</b> and <b>{area}</b> work when the Personalized Messages feature is ON.
+       <b>Any extra column you add to your sheet</b> (offer, price, date, city, product...) also works as a placeholder —
+       add a column called <b>offer</b> and write <b>{offer}</b> here or in a custom message.
+       A client with a filled <b>message</b> column in your sheet gets that exact custom message instead of the stage template.</p>
+    <div class="templates">
+      <div class="template">
+        <label><span class="stage-badge s1">Stage 1</span> New client — first message</label>
+        <textarea id="tpl1"></textarea>
+      </div>
+      <div class="template">
+        <label><span class="stage-badge s2">Stage 2</span> Follow-up client</label>
+        <textarea id="tpl2"></textarea>
+      </div>
+      <div class="template">
+        <label><span class="stage-badge s3">Stage 3</span> Final / offer client</label>
+        <textarea id="tpl3"></textarea>
+      </div>
+    </div>
+    <div class="row"><button onclick="saveTemplates()">Save Templates</button><span id="tplMsg"></span></div>
+  </section>
+
+  <section class="card">
+    <h2>2. Add Contacts — your daily sheet</h2>
+    <div class="howto">
+      <b>Daily workflow (customize everything):</b><br>
+      1️⃣ Open your sheet (Excel / CSV / Google Sheet) and add today's clients — one row per client.<br>
+      2️⃣ Core columns: <code>name</code> <code>phone</code> <code>stage</code> <code>business</code> <code>area</code> <code>message</code>
+      &nbsp;(stage = 1 new, 2 follow-up, 3 final; business/area optional).<br>
+      3️⃣ <b>Add ANY extra columns you like</b> — <code>offer</code>, <code>price</code>, <code>date</code>, <code>city</code>,
+      <code>product</code>, <code>discount</code>... Then use them in your message as <code>{offer}</code>, <code>{price}</code> etc.
+      Each client automatically gets their own row's values. (Two-word headers become one placeholder: "Offer Price" → <code>{offer_price}</code>.)<br>
+      4️⃣ <b>message column = per-customer custom message.</b> Fill it and that client receives exactly that text
+      (all placeholders work inside it). Leave it empty and the client receives the stage template above.<br>
+      5️⃣ Upload the file here (or paste below / use Google Sheet Sync), check the detected columns + message previews, then press <b>Start Sending</b>.<br>
+      Bangladesh numbers like 01712345678 work automatically. Duplicates and already-sent numbers are skipped,
+      so re-uploading the same daily sheet is safe.
+    </div>
+    <div class="row" style="margin-top:0">
+      <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="width:auto">
+      <button onclick="uploadFile()">Upload Sheet</button>
+      <button class="secondary" onclick="clearContacts()">Clear List</button>
+      <span id="uploadMsg"></span>
+    </div>
+    <div id="extraCols" role="status"></div>
+    <div style="margin-top:16px">
+      <label style="font-size:13px;font-weight:600;color:#4b5563">Or paste contacts (one per line: Name, Phone, Stage, Business, Area, Custom Message)</label>
+      <textarea id="pasteBox" style="min-height:90px;margin-top:6px" placeholder="Rahim, 01712345678, 1, Rahim Traders, Mirpur&#10;Karim, 01812345678, 1, Karim Store, Uttara, Hello {name}, special offer for {business} this week!"></textarea>
+      <div class="row">
+        <div class="field"><label>Default stage</label>
+          <select id="defaultStage"><option value="1">Stage 1</option><option value="2">Stage 2</option><option value="3">Stage 3</option></select>
+        </div>
+        <button onclick="pasteContacts()">Add Pasted Contacts</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Contacts &amp; Sending</h2>
+    <div class="stats-cards" id="stats"></div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="row">
+      <div class="field"><label>Min delay (sec)</label><input type="number" id="minDelay" value="25" min="5"></div>
+      <div class="field"><label>Max delay (sec)</label><input type="number" id="maxDelay" value="60" min="5"></div>
+      <div class="field"><label>Daily cap (max 200)</label><input type="number" id="dailyCap" value="100" min="1" max="200" oninput="capWarning()"></div>
+      <button onclick="saveCoreSettings()">Save Settings</button>
+    </div>
+    <div class="danger-warn" id="capWarn">
+      <b>Warning:</b> Daily cap above 100 is risky for a normal WhatsApp number — high chance of
+      temporary restriction or permanent ban, especially for new numbers or cold contacts.
+      Recommended maximum is 100/day. Use 150–200 only on an old, trusted number with warm contacts.
+    </div>
+    <div class="row">
+      <button id="startBtn" onclick="startQueue()">▶ Start Sending</button>
+      <button class="secondary" id="pauseBtn" onclick="pauseQueue()">⏸ Pause / Resume</button>
+      <button class="danger" onclick="stopQueue()">⏹ Stop</button>
+      <span id="queueMsg"></span>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Business</th><th>Area</th><th>Stage</th><th>Message</th><th>Status</th><th>Reply</th><th>Note</th></tr></thead>
+        <tbody id="contactRows"><tr><td colspan="10" class="empty">No contacts yet. Upload a sheet or paste numbers above.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="reportCard" style="display:none">
+    <h2>Daily Report</h2>
+    <p class="hint">Visible because the Report feature is ON.</p>
+    <div class="report-grid" id="reportGrid"></div>
+    <div class="row"><button class="small" onclick="window.location='/api/report.csv'">⬇ Download Full Report (CSV)</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Log</h2>
+    <div id="log">Waiting...</div>
+  </section>
+</main>
+<footer>WhatsApp Business Automation v2.1 — daily target 70–100 messages · amber at 80 · red warning at 100 · cap max 200</footer>
+
+<script>
+let loaded = false;
+let currentSettings = null;
+
+const FEATURE_DEFS = [
+  { key: 'googleSheet', title: '1. Google Sheet Auto-Sync',
+    desc: 'Imports contacts from your published Google Sheet CSV link — on your order (Sync Now) and then automatically at the interval you set. Duplicates are skipped.',
+    config: [
+      { field: 'url', label: 'Published CSV URL (File > Share > Publish to web > CSV)', type: 'text', placeholder: 'https://docs.google.com/spreadsheets/d/.../pub?output=csv' },
+      { field: 'intervalMin', label: 'Auto-sync every (minutes)', type: 'number', min: 5 }
+    ],
+    action: { label: 'Sync Now', fn: 'syncSheet()' } },
+  { key: 'autoFollowUp', title: '2. Auto Follow-Up',
+    desc: 'After the set number of days with no reply, clients move to the next stage (1 → 2 → 3) and the follow-up is queued. Replied clients are never followed up (needs Reply Check ON).',
+    config: [ { field: 'afterDays', label: 'Follow up after (days)', type: 'number', min: 1 } ],
+    action: { label: 'Run Follow-Up Check Now', fn: 'runFollowUp()' } },
+  { key: 'replyCheck', title: '3. Reply Check',
+    desc: 'Listens for incoming replies, marks those clients as Replied in the list, and stops their follow-ups.',
+    config: [], action: null },
+  { key: 'schedule', title: '4. Daily Schedule',
+    desc: 'Starts sending automatically once a day at the time you set (syncs the sheet and queues follow-ups first, if those features are ON).',
+    config: [ { field: 'time', label: 'Start time (24h)', type: 'time' } ], action: null },
+  { key: 'attachment', title: '5. Image / PDF Attachment',
+    desc: 'Sends your uploaded banner, price list or catalogue with every stage message (message becomes the caption).',
+    config: [], action: null, upload: true },
+  { key: 'personalized', title: '6. Personalized Messages',
+    desc: 'Replaces {business} and {area} in stage templates with each client\'s business name and area. Extra sheet columns like {offer} / {price} always work, with or without this feature.',
+    config: [], action: null },
+  { key: 'report', title: '7. Report & Export',
+    desc: 'Shows daily sent/reply statistics on this dashboard and lets you download a full CSV report.',
+    config: [], action: null },
+  { key: 'numberCheck', title: '8. Number Check',
+    desc: 'Verifies each number is registered on WhatsApp before sending; invalid numbers are marked failed instead of wasting a send.',
+    config: [], action: null }
+];
+
+async function api(path, options) {
+  const res = await fetch(path, options);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+const post = (path, body) => api(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function flash(id, text) { const el = document.getElementById(id); el.textContent = text; setTimeout(() => el.textContent = '', 3500); }
+
+function renderFeatures(settings) {
+  currentSettings = settings;
+  featureGrid.innerHTML = FEATURE_DEFS.map(def => {
+    const cfg = settings.features[def.key];
+    const configHtml = def.config.map(c =>
+      `<label>${esc(c.label)}<input type="${c.type}" ${c.min ? 'min="' + c.min + '"' : ''}
+        value="${esc(cfg[c.field] ?? '')}" placeholder="${esc(c.placeholder || '')}"
+        onchange="saveFeatureConfig('${def.key}','${c.field}',this.value)"></label>`).join('');
+    const uploadHtml = def.upload
+      ? `<div class="config"><label>Attachment file (image or PDF)
+           <input type="file" accept="image/*,.pdf" onchange="uploadAttachment(this)"></label>
+         <span style="font-size:12.5px;color:#4b5563">${cfg.fileName ? 'Current: <b>' + esc(cfg.fileName) + '</b>' : 'No file uploaded yet'}</span></div>`
+      : '';
+    const actionHtml = def.action
+      ? `<div class="row" style="margin-top:10px"><button class="small secondary" ${cfg.enabled ? '' : 'disabled'} onclick="${def.action.fn}">${def.action.label}</button></div>`
+      : '';
+    return `<div class="feature ${cfg.enabled ? 'on' : ''}" id="feature-${def.key}">
+      <div class="feature-head">
+        <h3>${esc(def.title)}</h3>
+        <span style="display:flex;align-items:center;gap:8px">
+          <span class="state-tag">${cfg.enabled ? 'ON' : 'OFF'}</span>
+          <label class="switch"><input type="checkbox" ${cfg.enabled ? 'checked' : ''}
+            onchange="toggleFeature('${def.key}', this.checked)"><span class="slider"></span></label>
+        </span>
+      </div>
+      <p>${esc(def.desc)}</p>
+      ${configHtml ? `<div class="config">${configHtml}</div>` : ''}
+      ${uploadHtml}${actionHtml}
+    </div>`;
+  }).join('');
+}
+
+async function toggleFeature(key, enabled) {
+  const r = await post('/api/settings', { features: { [key]: { enabled } } });
+  renderFeatures(r.settings);
+  flash('featureMsg', (enabled ? '✓ Feature ON: ' : '✓ Feature OFF: ') + key);
+  refresh();
+}
+async function saveFeatureConfig(key, field, value) {
+  const r = await post('/api/settings', { features: { [key]: { [field]: value } } });
+  currentSettings = r.settings;
+  flash('featureMsg', '✓ Saved');
+}
+async function syncSheet() {
+  try { const r = await post('/api/gsheet/sync'); flash('featureMsg', `✓ Sheet synced: ${r.added} added, ${r.invalid} invalid`); }
+  catch (e) { flash('featureMsg', '✗ ' + e.message); }
+  refresh();
+}
+async function runFollowUp() {
+  try { const r = await post('/api/followup/run'); flash('featureMsg', `✓ Follow-up check: ${r.added} queued`); }
+  catch (e) { flash('featureMsg', '✗ ' + e.message); }
+  refresh();
+}
+async function uploadAttachment(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const form = new FormData(); form.append('file', file);
+  try {
+    const r = await api('/api/attachment', { method: 'POST', body: form });
+    flash('featureMsg', '✓ Attachment uploaded: ' + r.fileName);
+  } catch (e) { flash('featureMsg', '✗ ' + e.message); }
+  refresh();
+}
+
+async function saveTemplates() {
+  await post('/api/templates', { '1': tpl1.value, '2': tpl2.value, '3': tpl3.value });
+  flash('tplMsg', '✓ Saved');
+}
+function capWarning() { capWarn.style.display = Number(dailyCap.value) > 100 ? 'block' : 'none'; }
+async function saveCoreSettings() {
+  const r = await post('/api/settings', { minDelaySec: minDelay.value, maxDelaySec: maxDelay.value, dailyCap: dailyCap.value });
+  dailyCap.value = r.settings.dailyCap; capWarning();
+  flash('queueMsg', r.dailyCapWarning ? '✓ Saved — cap above 100, ban risk high!' : '✓ Settings saved');
+}
+async function uploadFile() {
+  const file = fileInput.files[0];
+  if (!file) { flash('uploadMsg', 'Choose a file first'); return; }
+  const form = new FormData(); form.append('file', file);
+  try {
+    const r = await api('/api/upload', { method: 'POST', body: form });
+    flash('uploadMsg', `✓ ${r.added} added, ${r.invalid} invalid`);
+  } catch (e) { flash('uploadMsg', '✗ ' + e.message); }
+  refresh();
+}
+async function pasteContacts() {
+  const r = await post('/api/paste', { text: pasteBox.value, defaultStage: defaultStage.value });
+  flash('uploadMsg', `✓ ${r.added} added, ${r.invalid} invalid`);
+  pasteBox.value = '';
+  refresh();
+}
+async function clearContacts() { await post('/api/clear'); refresh(); }
+const RED_MESSAGE = '⚠️ You have messaged over 100 people today. It is better to stop messaging now — continuing may get your number restricted by WhatsApp.';
+async function startQueue() {
+  try {
+    await saveCoreSettings();
+    // Red-signal check before starting: warn if this queue would push
+    // today's total over 100. Rohit can cancel, or continue up to the cap (max 200).
+    const s = await api('/api/state');
+    const willSend = Math.min(s.counts.pending, Math.max(0, s.settings.dailyCap - s.sentToday));
+    const projected = s.sentToday + willSend;
+    if (projected > 100) {
+      const ok = confirm(
+        '🔴 RED WARNING\n\n' + RED_MESSAGE +
+        '\n\nAlready sent today: ' + s.sentToday +
+        '\nThis queue would take today\'s total to about ' + projected + ' (daily cap ' + s.settings.dailyCap + ').' +
+        '\n\nPress OK only if you still want to continue. Press Cancel to stop for today (recommended).'
+      );
+      if (!ok) { flash('queueMsg', '✋ Cancelled — good decision, stop for today.'); refresh(); return; }
+    }
+    await post('/api/start'); flash('queueMsg', 'Sending...');
+  }
+  catch (e) { flash('queueMsg', '✗ ' + e.message); }
+  refresh();
+}
+async function pauseQueue() { const r = await post('/api/pause'); flash('queueMsg', r.queuePaused ? 'Paused' : 'Resumed'); refresh(); }
+async function stopQueue() { await post('/api/stop'); flash('queueMsg', 'Stopped'); refresh(); }
+
+async function refresh() {
+  try {
+    const s = await api('/api/state');
+    const labels = { starting: 'Starting...', qr: 'Scan QR in terminal', ready: 'WhatsApp Connected', disconnected: 'Disconnected', disabled: 'Test mode' };
+    waStatus.textContent = labels[s.waStatus] || s.waStatus;
+    waDot.className = 'dot' + (s.waReady ? ' ready' : (s.waStatus === 'disconnected' ? ' bad' : ''));
+
+    if (!loaded) {
+      tpl1.value = s.templates['1'] || ''; tpl2.value = s.templates['2'] || ''; tpl3.value = s.templates['3'] || '';
+      minDelay.value = s.settings.minDelaySec; maxDelay.value = s.settings.maxDelaySec; dailyCap.value = s.settings.dailyCap;
+      capWarning();
+      renderFeatures(s.settings);
+      loaded = true;
+    }
+
+    const dw = s.dailyWarning || { level: s.dailyWarningLevel || 'none', message: '' };
+    const banner = document.getElementById('dailyWarn');
+    banner.className = dw.level === 'red' ? 'red' : dw.level === 'amber' ? 'amber' : '';
+    banner.textContent = dw.level === 'red' ? '🔴 ' + (dw.message || RED_MESSAGE) + ' (Sent today: ' + s.sentToday + ')'
+      : dw.level === 'amber' ? '🟠 ' + dw.message : '';
+
+    const extraEl = document.getElementById('extraCols');
+    if (s.extraColumns && s.extraColumns.length) {
+      extraEl.style.display = 'block';
+      extraEl.innerHTML = '<b>Detected extra columns from your sheet:</b> ' +
+        s.extraColumns.map(c => `<span class="col-chip">${esc(c.label)} → ${esc(c.placeholder)}</span>`).join('') +
+        '<br>Use these placeholders in stage templates or in a client\'s custom message — each client gets their own row\'s values.';
+    } else {
+      extraEl.style.display = 'none';
+      extraEl.innerHTML = '';
+    }
+
+    const card = (label, value, hot) => `<div class="stat-card${hot ? ' hot' : ''}"><b>${value}</b><span>${label}</span></div>`;
+    stats.innerHTML =
+      card('Total contacts', s.counts.total) + card('Pending', s.counts.pending) +
+      card('Sent', s.counts.sent) + card('Failed', s.counts.failed) +
+      card('Skipped', s.counts.skipped) + card('Replied', s.counts.replied) +
+      card('Sent today', s.sentToday + ' / ' + s.settings.dailyCap, s.sentToday >= 100);
+
+    const done = s.counts.sent + s.counts.failed + s.counts.skipped;
+    progressBar.style.width = s.counts.total ? Math.round(done / s.counts.total * 100) + '%' : '0%';
+    startBtn.disabled = s.queueRunning;
+    startBtn.textContent = s.queueRunning ? (s.queuePaused ? '⏸ Paused' : 'Sending...') : '▶ Start Sending';
+
+    contactRows.innerHTML = s.contacts.length ? s.contacts.map(c =>
+      `<tr><td>${c.id}</td><td>${esc(c.name)}</td><td>${esc(c.phone)}</td>` +
+      `<td>${esc(c.business || '-')}</td><td>${esc(c.area || '-')}</td>` +
+      `<td><span class="stage-badge s${c.stage}">Stage ${c.stage}</span></td>` +
+      `<td><span class="badge ${c.customMessage ? 'b-custom' : 'b-skipped-duplicate'}">${c.customMessage ? 'Custom' : 'Template'}</span>` +
+      `<div class="msg-preview" title="${esc(c.messagePreview || '')}">${esc(c.messagePreview || '')}</div></td>` +
+      `<td><span class="badge b-${c.status}">${esc(c.status)}</span></td>` +
+      `<td>${c.replied ? '<span class="badge b-replied">Replied</span>' : '-'}</td>` +
+      `<td>${esc(c.note)}</td></tr>`
+    ).join('') : '<tr><td colspan="10" class="empty">No contacts yet. Upload a sheet or paste numbers above.</td></tr>';
+
+    if (s.report) {
+      reportCard.style.display = 'block';
+      const r = s.report;
+      reportGrid.innerHTML =
+        `<span><b>${r.sentToday}</b>Sent today</span>` +
+        `<span><b>${r.sentByStageToday['1']} / ${r.sentByStageToday['2']} / ${r.sentByStageToday['3']}</b>Stage 1 / 2 / 3 today</span>` +
+        `<span><b>${r.repliesToday}</b>Replies today</span>` +
+        `<span><b>${r.repliesTotal}</b>Replies total</span>` +
+        `<span><b>${r.sentTotalAllTime}</b>Sent all time</span>` +
+        `<span><b>${r.pending}</b>Pending</span>`;
+    } else {
+      reportCard.style.display = 'none';
+    }
+
+    const logEl = document.getElementById('log');
+    const atBottom = logEl.scrollTop + logEl.clientHeight >= logEl.scrollHeight - 30;
+    logEl.textContent = s.logs.length ? s.logs.join('\n') : 'Waiting...';
+    if (atBottom) logEl.scrollTop = logEl.scrollHeight;
+  } catch (e) { /* server restarting */ }
+}
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>
