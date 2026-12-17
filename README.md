@@ -1,17 +1,18 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:075E54,50:128C7E,100:25D366&height=170&section=header&text=WhatsApp%20Business%20Automation%20%F0%9F%9A%80&fontSize=46&fontColor=ffffff&animation=twinkling&desc=3-stage%20client%20messaging%20%C2%B7%208%20smart%20features%20%C2%B7%20safety%20first&descSize=17&descAlignY=72" alt="WhatsApp Business Automation 🚀"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:BBF7D0,50:A7F3D0,100:BFDBFE&height=190&section=header&text=WhatsApp%20Business%20Automation%20%F0%9F%92%AC&fontSize=42&fontColor=334155&animation=fadeIn&desc=3-stage%20client%20messaging%20%C2%B7%20smart%20follow-ups%20%C2%B7%20safety%20first&descSize=16&descAlignY=74" alt="WhatsApp Business Automation" width="100%"/>
 </p>
-
-
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/>
-  <img src="https://img.shields.io/badge/Automation-3B1D8F?style=for-the-badge&logo=zapier&logoColor=white" alt="Automation"/>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=2800&pause=1000&color=128C7E&center=true&vCenter=true&width=680&lines=3-stage%20client%20messaging%20%C2%B7%20smart%20follow-ups%20%C2%B7%20safety%20first;Built+by+Rohit+Ghosh;Frontend+Web+Developer+%7C+Digital+Marketer" alt="3-stage client messaging · smart follow-ups · safety first"/>
 </p>
 
-# WhatsApp Business Automation
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js"/> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=white" alt="JavaScript"/> <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp"/> <img src="https://img.shields.io/badge/Automation-3B1D8F?style=for-the-badge&logo=zapier&logoColor=white" alt="Automation"/>
+</p>
+
+<table align="center"><tr><td align="center" width="25%">📩<br/><b>3-Stage Messaging</b><br/><sub>New · Follow-up · Final</sub></td><td align="center" width="25%">🧠<br/><b>Smart Features</b><br/><sub>Each one your choice</sub></td><td align="center" width="25%">📊<br/><b>Daily Sheet</b><br/><sub>Custom columns & messages</sub></td><td align="center" width="25%">🛡️<br/><b>Safety</b><br/><sub>Limits & red warning</sub></td></tr></table>
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&color=0:BBF7D0,50:A7F3D0,100:BFDBFE&height=4&section=header" width="100%" alt=""/></p>
 
 Professional client messaging and follow-up system for business client outreach (v2.1). Sends 3-stage
 message templates from a **normal WhatsApp account** (linked device / WhatsApp Web).
@@ -151,15 +152,13 @@ not a published quota. Practical guidance:
 - `uploads/` — attachment file storage
 - `sample-contacts.csv` — example contact sheet format
 
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=rect&color=0:BBF7D0,50:A7F3D0,100:BFDBFE&height=4&section=header" width="100%" alt=""/></p>
 
 <p align="center">
-  <b>Built by <a href="https://github.com/Rohitghoshrg">Rohit Ghosh</a></b><br/>
-  Web Developer &amp; Digital Marketer · CSE, Southeast University · Dhaka, Bangladesh 🇧🇩<br/>
+  <b>Built by <a href="https://github.com/Rohitghoshrg">Rohit Ghosh</a></b> · Frontend Web Developer & Digital Marketer · Dhaka, Bangladesh<br/>
   <a href="https://rohitghoshrg.github.io/My-Portfolio/">🌐 Portfolio</a> ·
   <a href="https://www.linkedin.com/in/rohitghoshbd/">💼 LinkedIn</a> ·
   <a href="https://github.com/Rohitghoshrg">🐙 GitHub</a>
 </p>
 
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:075E54,50:128C7E,100:25D366&height=110&section=footer&animation=twinkling" alt="footer"/>
-</p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:BBF7D0,50:A7F3D0,100:BFDBFE&height=100&section=footer" alt="" width="100%"/></p>
